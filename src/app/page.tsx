@@ -99,6 +99,11 @@ export default function Home() {
 
 
 
+  // Verify API URL on mount
+  useEffect(() => {
+    console.log('Using API URL:', process.env.NEXT_PUBLIC_API_URL || '(defaulting to internal proxy)');
+  }, []);
+
   // 1. Initialize User Session: Sends selected genres to backend to create a user and sets user_id.
   const handleStart = async () => {
     if (selectedGenres.length < 1) return;
